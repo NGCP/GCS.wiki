@@ -1,4 +1,4 @@
 Welcome to the missioncontrol wiki!
 
 
-[Setting up a linux-based development environment](https://github.com/NGCP/missioncontrol/wiki/Developing-on-Linux)
+ - [Setting up a linux-based development environment](https://github.com/NGCP/missioncontrol/wiki/Developing-on-Linux)
