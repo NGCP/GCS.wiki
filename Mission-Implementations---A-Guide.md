@@ -1,5 +1,3 @@
-# Mission Implementations - A Guide
-
 ### Purpose
 
 This guide is to describe how to create a mission implementation to work with the existing GCS code while allowing each mission to be as customisable and flexible to support each mission.
@@ -67,7 +65,7 @@ This is all you need to implement to have a basic Mission ready to go. **Don't f
   *
   * @param  {Object} missionData   Object containing the required input data
   */
-`missionStart(missionData) { ... }`
+missionStart(missionData) {...}
 ```
 
 ### What you must do
