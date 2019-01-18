@@ -11,10 +11,10 @@ Each mission is controlled by a Mission Object. When the GCS begins a mission, i
 
 ### Step 1
 
-Get started by creating a new file in `GCS > src > main > control`, naming it `<CUSTOM>Mission.js` and copying the following code:
+Get started by creating a new file in `GCS > src > main > control > Missions`, naming it `<CUSTOM>Mission.js` and copying the following code:
 
 ```JavaScript
-import Mission from './Mission';
+import Mission from '../Mission';
 
 export default class <CUSTOM>Mission extends Mission {
   constructor(completionCallback, vehicleList, logger) {
