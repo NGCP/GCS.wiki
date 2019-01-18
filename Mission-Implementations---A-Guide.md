@@ -72,7 +72,15 @@ missionStart(missionData) {...}
 
 ### What you must do
 
-You **must** create the following function:
+Nothing. 
+
+*Do not call this function explicitly. It is done automatically by the GCS.*
+
+
+
+## GenerateTasks
+
+### Definition
 
 ```JavaScript
 /**
@@ -82,13 +90,21 @@ You **must** create the following function:
  *
  * @param  {Object} missionData Object containing the required input data. Note
  *                              that the missionData object is unmodified from the
- *                              missionStart function. (String => Task[])
+ *                              missionStart function.
+ * @returns {Map} the jobs and the task list associated with it (String => Task[])
  */
 generateTasks(missionData) {...}
 ```
 
+### What you must do
+
+You **must** implement the function. 
+
+It should return a Map object where the job type is the key (String) and the 
+value is a list of Task objects.
 
 *Do not call this function explicitly. It is done automatically by the GCS.*
+
 
 
 ## MissionNewTask
@@ -108,8 +124,11 @@ missionNewTask(jobType, task) {...}
 ```
 
 ### What you must do
+Nothing.
 
-Call this function to add a new task into the mission. For instance, if a new POI is found, a new task would be generated for the detailed search and would then be inserted by calling this function.
+### What you can do (Optional)
+Call this function to add a new task into the mission if you wish to add a new task while the mission is active. For instance, if a new POI is found, a new task would be generated for the detailed search and would then be inserted by calling this function.
+
 
 
 ## MissionUpdate
@@ -131,14 +150,14 @@ Call this function to add a new task into the mission. For instance, if a new PO
 
 ### What you must do
 
-The default implementation only handles the `COMPLETE` message, and does the automatic task reassignment. You must write the implementation for any other messages that come in (e.g. `POI`). The existing `missionUpdate()` function will return `true` if the message was of type `COMPLETE` and was processed. It will return false otherwise. 
+The default implementation only handles the `COMPLETE` message, and does the automatic task reassignment. You must write the implementation for any other messages that come in (e.g. `POI`). The existing `missionUpdate()` function will return `true` if the message was of type `COMPLETE` and was processed. It will return false otherwise. You do not need to return anything in subclass implementations.
 
 One possible implementation using the super function to handle complete messages would be as follows:
 
 ```JavaScript
 missionUpdate(mesg, sender) {
   // handle 'complete' type messages
-  if (super.missionUpdate(mesg, sender) return;
+  if (super.missionUpdate(mesg, sender)) return;
   // handle custom type messages
   if (mesg.type === '...') {
     ...
@@ -173,7 +192,9 @@ missionInit() {...}
 ### What you must do
 
 Nothing. 
+
 *Do not call this function explicitly. It is done automatically by the GCS.*
+
 
 
 ## MissionSetupComplete
@@ -195,7 +216,10 @@ missionSetupComplete() {...}
 ### What you must do
 
 Nothing. 
+
 *Do not call this function explicitly. It is done automatically by the GCS.*
+
+
 
 ### What you can do (Optional)
 
@@ -217,6 +241,25 @@ missionSetupComplete() {
 **Remember that your implementation must use the same return types (String on failure, true on success).**
 
 
+## SetMissionInfo
+
+### Definition
+
+```JavaScript
+/**
+ * Sets the mission variables with the given fields.
+ *
+ * @param {Object} setupData the data about the mission at hand.
+ */
+setMissionInfo(setupData) {...}
+```
+
+### What you must do
+
+Nothing. 
+
+
+
 ## SetVehicleMapping
 
 ### Definition
@@ -235,6 +278,7 @@ setVehicleMapping(mapping) {...}
 ### What you must do
 
 Nothing. 
+
 
 
 ## GetVehicleMapping
@@ -259,6 +303,7 @@ getVehicleMapping() {...}
 Nothing.
 
 
+
 ## HandleUnresponsiveVehicle
 
 ### Definition
@@ -277,6 +322,7 @@ handleUnresponsiveVehicle(vehc) {...}
 ### What you must do
 
 Nothing.
+
 
 
 * * *
