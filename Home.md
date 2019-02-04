@@ -4,6 +4,8 @@ Welcome to the GCS Wiki! All topics related to GCS development as well as commun
 
 Please follow the instructions on the repository's README.md to run GCS.
 
+Latest stable version is the `dev-2018` branch. We will merge this branch with `master` once we finish this year's GCS.
+
 ## Contributing
 
 We use [Atom Text Editor] for development.
