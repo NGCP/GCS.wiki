@@ -388,13 +388,57 @@ One of the data structures specifically created for this is the ListDict structu
 
 By default, the `get` method returns items in FIFO order. This is sometimes not ideal (maybe we want to get an item based on the distance between the vehicle and the task). To remedy this, you can set a custom get method for each key type.
 
-The get method must take a single parameter (the list of all the items stored for the particular key) and return a single integer (the index of the value to return).
+The get method must take at least one parameter (the list of all the items stored for the particular key) and must  return a single integer (the index of the value to return). The get method can additionally accept another parameter. This parameter allows for the event caller to forward additional context data to the get method.
 
 Here is an example of how this would work:
 
 ```JavaScript
 /* This would be in the constructor block */
 
+
+/*
+ * Example 1: algorithm for getting the closest task
+ *
+ * Note that for the waitingTasks, whenever the getter method 
+ * is called, the data object always is structured as:
+ * { vehicle: <ref to the vehicle object> }
+ *
+ * Also note that the data fields MAY be undefined!!
+ * (I didn't actually test this code, let me know if it doesn't work)
+ */
+super.waitingTasks.setGetterForKey((array, data) => {
+  let itemIndex = 0;
+  let minDistance = Infinity;
+
+  if ( data.vehicle !== undefined ) {
+    // Get the vehicle longitudes and latitudes
+    const vehc_lat = data.vehicle.lat;
+    const vehc_lng = data.vehicle.lng;
+    
+    for (let i = 0; i < array.length; i++) {
+      // Assuming the distance function is defined somewhere
+      const currDistance = distance(vehc_lat, vehc_lng, array[i].lat, array[i].lng);
+      if (currDistance < minDistance) {
+        minDistance = currDistance;
+        itemIndex = i;
+      }
+    }
+    return itemIndex;
+  } else {
+    // No location data, so just pick any task
+    return 0;
+  }
+}, 'Detailed_Search');
+
+
+/*
+ * Example 2: The data parameter is optional
+ * 
+ * Similar to example 1, but without a data parameter.
+ * Note that similarly to example 1, this is a getterForKey
+ * which means this getter method is only used when an event
+ * of the key 'Detailed_Search' is triggered.
+ */
 super.waitingTasks.setGetterForKey(array => {
   // Example for a custom & complex algorithm 
   let itemIndex = 0;
@@ -406,10 +450,21 @@ super.waitingTasks.setGetterForKey(array => {
   return itemIndex;
 }, 'Detailed_Search');
 
-super.waitingTasks.setGetterForKey(array => {
+
+/*
+ * Example 3: Setting a global getter
+ * 
+ * A global getter will be used if a getterForKey is not defined.
+ * The global getters control how the default get method works.
+ * Just like key getters, global getters can have an optional
+ * third 'data' parameter.
+ */
+super.waitingTasks.setGetter(array => {
   // Example for getting the last task that was added (LIFO)
   return array.length - 1;
-}, 'Quick_Search');
+});
 ```
 
+For programmer convenience, some conditions are already handled by the ListDict data structure; namely the programmer can safely assume that if the get method gets run, there will at least be one item in the array. That is, it is always safe for a getter to return 0 without going out of bounds of the array.
 
+However, erroneous getters (that return an index that is out of bounds of the array) may crash the program, or at the very least cause an `undefined` value to be returned.
