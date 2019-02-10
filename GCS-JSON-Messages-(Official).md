@@ -4,12 +4,12 @@ _This is the official GCS documentation for the JSON messages used by GCS._
 Format for the messages to be accepted by GCS
 
 1. All messages shall be in proper and valid JSON.
-2. All messages shall be identified by a "type" field.
+2. All messages shall be identified by a "type" and an "id" field.
 3. All messages shall contain the required information for the message type.
-4. All messages shall contain a unique identification number. Each subsequent message ID should be larger than the last message's ID. (More about this at the end)
+4. All messages shall contain a unique identification number (the "id" field). Each subsequent message ID shall be larger than the last message's ID. (More about this at the end)
+5. All messages shall contain a "vehicleID" field, specifying the source vehicle (the Vehicle the message was sent from). This is so that replies may be sent to the correct vehicle.
 
-Messages not conforming to the spec will be discarded, and the sender will be notified
-of bad input.
+Messages not conforming to the spec will be discarded, and the sender will be notified of bad input.
 
 ------
 
@@ -149,11 +149,12 @@ NOTE: This formatting guide is a work in progress and is subject to change. Plea
 ```
 {  
     type: 'ack',  
-    received: // type of message received being acknowledged  
+    ackType: // type of message received being acknowledged  
+    ackID: // ID of message being acknowledged
 }  
 ```
 - Used to acknowledge a reply request
-- Must respond with the type of message being ack'ed. This is so that the sender knows what message was ack'ed
+- Must respond with the type AND ID of message being ack'ed. This is so that the sender knows what message was ack'ed
 
 
 ### Error messages
@@ -180,7 +181,7 @@ This may help with diagnosing whether the error happened to data errors in trans
 4. Detailed search vehicles are assigned POIs as they are generated
    The vehicle type is "multirotor-detail"
 5. A complete message is received from quick and detailed vehicles when their search is completed
-   GCS will reassign quick to detailed by sending start messages with "multirotor-detail"
+   GCS will re-assign quick to detailed by sending start messages with "multirotor-detail"
 6. If a detail search vehicle sends a POI message, it is treated as being the target.
    If completed is sent, then the point is assumed to be a false positive, and the vehicle is reassigned.
 
