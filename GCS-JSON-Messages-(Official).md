@@ -59,7 +59,8 @@ If a vehicle disconnects from the GCS, the vehicle must go through the `connect`
     id: <unique message identifier>,
     
     jobType: // job type. Must be a job that the vehicle is capable of accepting,
-    options: {
+    options: 
+    {
         // OPTIONAL: Vehicle specific start options
     }
 }
@@ -272,15 +273,15 @@ This may help with diagnosing whether the error happened to data errors in trans
 ------
 ## Sample Mission Op (with multirotor)
 1. Users sets up a new mission: the GCS sends each allocated vehicle role a `start` message.
-    The vehicle type is "multirotor-quick" for vehicles allocated to quicksearch
-    The vehicle type is "multirotor-detailed" for vehicles allocated to detailsearch
-    The vehicles are "active" but not running yet.
+   - The vehicle type is "multirotor-quick" for vehicles allocated to quicksearch
+   - The vehicle type is "multirotor-detailed" for vehicles allocated to detailsearch
+   - The vehicles are "active" but not running yet.
 2. User starts the mission: the GCS sends an `addMission` message
-    The vehicles start running the mission specified
+   - The vehicles start running the mission specified
 3. Vehicles send update messages as they move
 4. Any point of interest detected will send a `POI` message
 5. Detailed search vehicles are assigned to POIs as they are generated
-    They are sent `addMission` messages with the POI points
+   - They are sent `addMission` messages with the POI points
 6. A complete message is received from quick and detailed vehicles when their search is completed
 7. If a detail search vehicle sends a POI message, it is treated as being the target.
-   If completed is sent, then the point is assumed to be a false positive, and the vehicle is reassigned.
+   - If completed is sent, then the point is assumed to be a false positive, and the vehicle is reassigned.
