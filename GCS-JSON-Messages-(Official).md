@@ -1,21 +1,50 @@
 _This is the official GCS documentation for the JSON messages used by GCS._
 
+# Message Format
 
-Format for the messages to be accepted by GCS
+### Overall Message Formatting Requirements
 
 1. All messages shall be in proper and valid JSON.
-2. All messages shall be identified by a "type" and an "id" field.
-3. All messages shall contain the required information for the message type.
-4. All messages shall contain a unique identification number (the "id" field). Each subsequent message ID shall be larger than the last message's ID. (More about this at the end)
-5. All messages shall contain a "vehicleID" field, specifying the source vehicle (the Vehicle the message was sent from). This is so that replies may be sent to the correct vehicle.
+2. All messages shall be identified by a `type`, `time`, `id` (unique message identifier), `sid` (source identifier), and `tid` (target identifier) field.
+3. All messages shall contain the required information for the message type. See the documentation for the required message information.
+4. The GCS is case _insensitive_ for the `type`, `id`, `sid` and `tid` fields.
 
-Messages not conforming to the spec will be discarded, and the sender will be notified of bad input.
+_Messages not conforming to the spec will be discarded, and the sender will be notified of bad input._
+
+### About The ID Fields
+
+There are 4 "identifier" fields: `type`, `id`, `sid` and `tid`.
+- The `type` identifies the message kind.
+- The `id` serves to uniquely identifies each message from a particular sender. This can be done by having each sender start sending messages at id = 0, and incrementing by 1 for each message send.
+- The `sid` serves to identify the Source ID; a vehicle should never change the `sid` that it uses unless the knowledge base of all the vehicles is similarly updated.
+- The `tid` serves to identify the Target ID; this is used to indicate the intended destination of a message. This field is allowed to be `null` if the message is intended to be processed by all receivers.
+
+### Why the time?
+
+In an attempt to build for resiliency, each message should be able to be quickly identified as a duplicate, or old message or a brand new message. Specifically, the problem that this would address would be avoiding becoming affected by the spamming of messages by some malicious third party. Even with encrypted messages, it would still be possible for someone to intercept a message and naively resend it over and over, even if they have no way of modifying or reading the messages they are sending. By having a timestamp inside each message, even if a malicious third party attempts to spam messages, they would be unable to change the timestamp and a message can quickly be identified as 'old' and discarded.
 
 ------
 
-NOTE: As of now, the messages are assumed to come from a known sender, as such, the vehicle does not need to send any additional information about its type after the initial connection message. This information should be tracked by the GCS.  
+# Protocol Features
 
-NOTE: This formatting guide is a work in progress and is subject to change. Please check back regularly for updates.
+### Ack'ing
+This protocol must ensure that all vital messages are received by the recipient. To ensure this, messages must be 'acknowledged' to indicate that they have been received. This works in the following way:
+1. A message is sent that requires acknowledgement
+2. The recipient receives the message and sends an acknowledgement message
+3. The sender receives the acknowledgment message
+
+If the sender does not acknowledge, or the acknowledgement message is never received by the sender, then the original message is continuously resent until acknowledged, or vehicle is disconnected. 
+
+The acknowledgement message does not need to be acknowledged; simply having the original message no longer being resent is sufficient.
+
+### Vehicle Disconnection
+Vehicles need to be in constant communication with the GCS; failure to communicate within a certain amout of time (as of right now, this is 20 seconds), will cause the communication channel to be considered 'dead'. Communication is determined to have happened any time a message is received (since there is no guarantee a message sent is received).
+
+If a vehicle disconnects from the GCS, the vehicle must go through the `connect` again. If it attempts to send mission related information or is in a status that indicates that it believes it is still active in a currently running mission, a `stop` message will be sent. This is because we cannot guarantee that a vehicle's status is correct (suppose the vehicle was grounded & rebooted, the vehicle should not take off to resume the mission!)
+
+**This should be enforced by both the vehicle and the GCS**
+
+------
 
 # Message types
 ## From GCS -> Vehicles
@@ -24,62 +53,102 @@ NOTE: This formatting guide is a work in progress and is subject to change. Plea
 ```
 {  
     type: 'start',
-    jobType: // job type. Must be a job that the vehicle is capable of accepting  
-}
-```
-- Start shall require an `ack` response
-- Vehicle shall perform necessary start sequence
-- jobType is a string of the job type that it will be performing (ex. quickScan, detailedSearch, etc.)
-- Set to "active" in mission but will not do anything until a task is assigned with a mission message
-
-
-### Mission message formatting:
-```
-{
-    type: 'addMission',
-    missionInfo:  
-    {  
-        // changes based on vehicle type  
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>,
+    
+    jobType: // job type. Must be a job that the vehicle is capable of accepting,
+    options: {
+        // OPTIONAL: Vehicle specific start options
     }
 }
 ```
-- Mission shall require an `ack` response
+- Vehicle shall perform necessary start sequence, the optional `options`, if populated, indicates additional vehicle settings for the vehicle. This could include the startup sequence, terminating sequence, or other properties (e.g. should vehicle take off, should it land after mission ends, etc.).
+- jobType is a string of the job type that it will be performing (e.g. `quickScan`, `detailedSearch`, etc.)
+- Sets the vehicle to "active" in the mission, but the vehicle will not do anything until a task is assigned with an `addMission` message.
+- **Start shall require an `ack` response**
+
+### addMission message formatting:
+```
+{
+    type: 'addMission',
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>,
+    
+    missionInfo:  
+    {  
+        // changes based on vehicle requirements
+    }
+}
+```
 - For multirotor, missionInfo will contain:
    - VTOL vehicles/quick search types: a point (lat, lon), inner radius, outer radius
    - quadcopters/detailed search: a point (lat, lon)
 - More information needed for the other teams
+- **Mission shall require an `ack` response**
 
 
 ### Pause message formatting:
 ```
 {
-    type: 'pause'
+    type: 'pause',
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>
 }
 ```
-- Pause shall require an `ack` response
+- **Pause shall require an `ack` response**
 
 
 ### Resume message formatting:
 ```
 {
-    type: 'resume'
+    type: 'resume',
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>
 }
 ```
-- Resume shall require an `ack` response
+- **Resume shall require an `ack` response**
 
 
 ### Stop message formatting:
 ```
 {
-    type: 'stop'
+    type: 'stop',
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>
 }
 ```
-- Stop shall require an `ack` response
 - Vehicle shall perform the necessary mission stop sequence
 - More specifically, this should 'deactivate' the current mission for the vehicle
    - Vehicles are still considered to be active in the mission (even if they have completed their assigned tasks) until this message is sent.
 - Note that the vehicle should continue to send `update` information to the GCS
+- **Stop shall require an `ack` response**
 
+### ConnectionAck message formatting:
+```
+{  
+    type: 'connectionAck',
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>,
+    
+    clocktime: <timestamp>
+}
+```
+- Indicates to a vehicle that is has successfully been connected, and provides the timestamp (current GCS time) to use in future messages.
+- Serves as a modified version of the `ack` message used specifically for responding to `connect` messages.
+- **Start shall require an `ack` response**
+ 
 
 ## From Vehicle -> GCS
 
@@ -87,13 +156,17 @@ NOTE: This formatting guide is a work in progress and is subject to change. Plea
 ```
 {
     type: 'update',
-    jobType: // string with the active jop type,
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>,
+    
     lat: // latitude,
     lon: // longitude,
     status: // see comments,
-    heading: // OPT, vehicle heading,
-    battery: // OPT, battery level,
-    errorMessage: // OPT, error message if in error state
+    heading: // OPTIONAL, vehicle heading,
+    battery: // OPTIONAL, battery level,
+    errorMessage: // OPTIONAL, error message if in error state
 }
 ```
 - Send information to GCS about the vehicle's vehicle status
@@ -102,45 +175,59 @@ NOTE: This formatting guide is a work in progress and is subject to change. Plea
    - 'error'   : An error occurred. Vehicle is in an error state
    - 'waiting' : Mission active, but there are no active tasks
    - 'running' : Mission active, and actively performing assigned tasks
+   - 'paused'  : Mission active, but vehicle entered paused state 
 - Battery must be a number 0 <= N <= 1
-- If a vehicle fails to send an update message in 20 seconds, the GCS will consider it "dead" and will reassign its task to another vehicle.
-   - If the vehicle reconnects after this grace period, the GCS will send it a `stop` message
-
+- **Note:** Does not require an `ack`message
 
 ### POI message formatting:
 ```
 {  
-    type: 'POI',  
+    type: 'POI',
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>,
+    
     lat: // latitude,  
     lon: // longitude  
 }
 ```
-- POIs shall require an `ack` response and will be continued to be sent until acknowledged
+- **POI shall require an `ack` response**
 
 
 ### Complete message formatting:
 ```
 {  
-   type: 'complete'  
+    type: 'complete',
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>
 }
 ```
-- Complete shall require an `ack` response and will be continued to be sent until acknowledged
-- Used to indicate that the vehicle has finished its current task and is awaiting new instruction
+- Used to indicate that the vehicle has finished its current task and is awaiting new instruction/task
+- **Complete shall require an `ack` response**
 
 
 ### Connection message:
 ```
 {
-    type: 'connect',  
+    type: 'connect',
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>,
+    
     vehicleType: // vehicle type,  
     jobsAvailable: // [] list of all the possible jobs that the vehicle can accept  
 }
 ```
-- Connection shall require an `ack` response.
-- Used to indicate that the vehicle is seeking to connect to the GCS
-   - This is used for dynamic connection to the GCS so that vehicles are automatically added to GCS
-- jobsAvailable will tell the GCS all the different tasks that the vehicle can accept
-   - In many cases, this should only be a list with a single item
+_This message has different behavior from the other messages!_
+- Sent by a vehicle seeking to connect with the GCS
+- `jobsAvailable` will tell the GCS all the different tasks that the vehicle can accept (in most cases, this should only be a list with a single item)
+- `vehicleType` will tell the GCS what kind of vehicle is connecting.
+- **Note**: because the vehicles do not have a reliable access to the current time, the `time` field must be diregarded for the `connect` message. It will be set to the GCS time by the `connectionAck` response.
+- **Connection shall require a `connectionAck` response**
 
 
 ## Other message types
@@ -149,18 +236,27 @@ NOTE: This formatting guide is a work in progress and is subject to change. Plea
 ```
 {  
     type: 'ack',  
-    ackType: // type of message received being acknowledged  
-    ackID: // ID of message being acknowledged
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>,
+    
+    ackid: // ID of message being acknowledged
 }  
 ```
 - Used to acknowledge a reply request
-- Must respond with the type AND ID of message being ack'ed. This is so that the sender knows what message was ack'ed
+- Must respond with the `id` of message that is being ack'ed. This is so that the sender knows what message was ack'ed.
 
 
 ### Error messages
 ```
 {  
-    type: 'badMessage',  
+    type: 'badMessage',      
+    time: <timestamp>,
+    sid: <sender identifier>,
+    tid: <target identifier>,
+    id: <unique message identifier>,
+    
     error: // string describing error from parsing original message   
 }
 ```
@@ -172,20 +268,19 @@ NOTE: This formatting guide is a work in progress and is subject to change. Plea
 
 This may help with diagnosing whether the error happened to data errors in transmission, or if the device sent an invalid message.
 
+
 ------
 ## Sample Mission Op (with multirotor)
-1. GCS sends each vehicle with a quickscan role a start message.
-   The vehicle type is "multirotor-quick"
-2. Vehicles will send update messages as they move
-3. Any point of interest detected will send a POI message
-4. Detailed search vehicles are assigned POIs as they are generated
-   The vehicle type is "multirotor-detail"
-5. A complete message is received from quick and detailed vehicles when their search is completed
-   GCS will re-assign quick to detailed by sending start messages with "multirotor-detail"
-6. If a detail search vehicle sends a POI message, it is treated as being the target.
+1. Users sets up a new mission: the GCS sends each allocated vehicle role a `start` message.
+    The vehicle type is "multirotor-quick" for vehicles allocated to quicksearch
+    The vehicle type is "multirotor-detailed" for vehicles allocated to detailsearch
+    The vehicles are "active" but not running yet.
+2. User starts the mission: the GCS sends an `addMission` message
+    The vehicles start running the mission specified
+3. Vehicles send update messages as they move
+4. Any point of interest detected will send a `POI` message
+5. Detailed search vehicles are assigned to POIs as they are generated
+    They are sent `addMission` messages with the POI points
+6. A complete message is received from quick and detailed vehicles when their search is completed
+7. If a detail search vehicle sends a POI message, it is treated as being the target.
    If completed is sent, then the point is assumed to be a false positive, and the vehicle is reassigned.
-
-------
-Why does each message have to have a unique identifier?
-
-In an attempt to build for resiliency, each message should be able to be quickly identified as a duplicate, or old message or a brand new message. Specifically, the problem that this would address would be avoiding becoming affected by the spamming of messages by some malicious third party. Even with encrypted messages, it would still be possible for someone to intercept a message and naively resend it over and over, even if they have no way of modifying or reading the messages they are sending. By having a unique identifier, even if a malicious third party attempts to spam messages, they would be unable to change the identifier and a message can quickly be identified as 'old' and discarded.
