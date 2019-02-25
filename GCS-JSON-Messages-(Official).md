@@ -37,7 +37,9 @@ If the sender does not acknowledge, or the acknowledgement message is never rece
 The acknowledgement message does not need to be acknowledged; simply having the original message no longer being resent is sufficient.
 
 ### Vehicle Disconnection
-Vehicles need to be in constant communication with the GCS; failure to communicate within a certain amout of time (as of right now, this is 20 seconds), will cause the communication channel to be considered 'dead'. Communication is determined to have happened any time a message is received (since there is no guarantee a message sent is received).
+Vehicles need to be in constant communication with the GCS; failure to communicate within a certain amout of time (as of right now, this is 20 seconds), will cause the communication channel to be considered 'dead'. Communication is determined to have happened any time a message is received (since there is no guarantee a message sent is received). _The main way for vehicles to stay alive are by sending `update` messages at regular intervals and accepting the GCS `ack` message._
+
+Vehicles are expected to be able to enter a safe 'idle' stage whenever the is a lapse in connection with the GCS. If the connection dies, vehicles are expected to have a predefined procedure to execute.
 
 If a vehicle disconnects from the GCS, the vehicle must go through the `connect` again. If it attempts to send mission related information or is in a status that indicates that it believes it is still active in a currently running mission, a `stop` message will be sent. This is because we cannot guarantee that a vehicle's status is correct (suppose the vehicle was grounded & rebooted, the vehicle should not take off to resume the mission!)
 
@@ -177,7 +179,7 @@ If a vehicle disconnects from the GCS, the vehicle must go through the `connect`
    - 'running' : Mission active, and actively performing assigned tasks
    - 'paused'  : Mission active, but vehicle entered paused state 
 - Battery must be a number 0 <= N <= 1
-- **Note:** Does not require an `ack`message
+- **Update shall require an `ack` response**
 
 ### POI message formatting:
 ```
