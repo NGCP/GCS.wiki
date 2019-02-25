@@ -7,7 +7,6 @@ _This is the official GCS documentation for the JSON messages used by GCS._
 1. All messages shall be in proper and valid JSON.
 2. All messages shall be identified by a `type`, `time`, `id` (unique message identifier), `sid` (source identifier), and `tid` (target identifier) field.
 3. All messages shall contain the required information for the message type. See the documentation for the required message information.
-4. The GCS is case _insensitive_ for the `type`, `id`, `sid` and `tid` fields.
 
 _Messages not conforming to the spec will be discarded, and the sender will be notified of bad input._
 
