@@ -76,7 +76,7 @@ If a vehicle disconnects from the GCS, the vehicle must go through the `connect`
 Vehicle shall perform necessary start sequence. The optional `options`, if populated, indicates additional vehicle settings for the vehicle. This could include the startup sequence, terminating sequence, or other properties (e.g. should vehicle take off, should it land after mission ends, etc.). Sets the vehicle to "active" in the mission, but the vehicle will not do anything until a task is assigned with an `addMission` message.
 
 - jobType: **character string** - the job type that it will be performing (e.g. `quickScan`, `detailedSearch`, etc.)
-- options: **null** or **character string** - a JSON parsable string object containing the necessary information
+- options: **null** or **character string** - a string representation of a JSON object containing the options.
 
 **Start shall require an `ack` response**
 
@@ -103,7 +103,7 @@ For multirotor, missionInfo will contain:
 
 More information needed for the other teams
 
-- missionInfo: **character string** - a JSON parsable string object containing the necessary mission information
+- missionInfo: **character string** - a string representation of a JSON object containing the necessary mission information
 
 **Mission shall require an `ack` response**
 
@@ -260,7 +260,7 @@ _This message has different behavior from the other messages!_
 This message is sent by a vehicle seeking to connect with the GCS. The `jobsAvailable` field is used to tell the GCS all the different tasks that the vehicle can accept (in most cases, this should only be a list with a single item).
 **Note**: because the vehicles do not have a reliable access to the current time, the `time` field will be diregarded for the `connect` message. It will be set to the GCS time by the `connectionAck` response.
 
-- jobsAvailable: **character string** - a string representation of a JSON list containing strings.
+- jobsAvailable: **character string** - a string representation of a JSON list object of strings.
 
 **Connection shall require a `connectionAck` response**
 
