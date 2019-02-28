@@ -1,4 +1,4 @@
-*This is the list of the missions GCS can assign and command vehicles to perform.*
+*This is the list of the missions GCS can assign and command vehicles to perform. This list supplements the [JSON Messages Documentation]*
 
 # Quick Introduction
 
