@@ -1,11 +1,12 @@
 ## Contributing
 
-- [Requirements]
-- [Developing Mission Implementations]
+[Requirements]
+
+[Developing Mission Implementations]
 
 ## Communications
 
-- [GCS JSON Messages]
+[GCS JSON Messages]
 
 [Requirements]: https://github.com/NGCP/GCS/wiki/Contribution-Requirements
 [Developing Mission Implementations]: https://github.com/NGCP/GCS/wiki/Developing-Mission-Implementations
