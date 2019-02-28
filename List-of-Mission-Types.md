@@ -1,4 +1,4 @@
-*This is the list of the missions GCS can assign and command vehicles to perform*
+*This is the list of the missions GCS can assign and command vehicles to perform.*
 
 # Quick Introduction
 
@@ -28,9 +28,18 @@ The following will be all the missions, organized by team platform.
     "type": "addMission",
     "missionInfo": 
     {
-        "lat": <float>, // default target latitude,
-        "lng": <float>, // default target longitude,
-        "alt": <float>, // default target altitude
+        "lat": <float>,           // default target latitude,
+        "lng": <float>,           // default target longitude,
+        "alt": <float>,           // default target altitude
+        "loiter":
+        {
+
+            "lat": <float>,       // loiter latitude,
+            "lng": <float>,       // loiter longitude,
+            "alt": <float>,       // loiter altitude
+            "radius": <float>,    // loiter radius
+            "direction": <float>, // loiter direction
+        }
     }
 }
 ```
