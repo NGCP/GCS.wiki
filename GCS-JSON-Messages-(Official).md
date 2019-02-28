@@ -66,7 +66,7 @@ If a vehicle disconnects from the GCS, the vehicle must go through the `connect`
     tid: <target identifier>,
     id: <unique message identifier>,
     
-    jobType: // job type. Must be a job that the vehicle is capable of accepting,
+    jobType: // job type
     options: 
     {
         // OPTIONAL: Vehicle specific start options
@@ -75,7 +75,7 @@ If a vehicle disconnects from the GCS, the vehicle must go through the `connect`
 ```
 Vehicle shall perform necessary start sequence. The optional `options`, if populated, indicates additional vehicle settings for the vehicle. This could include the startup sequence, terminating sequence, or other properties (e.g. should vehicle take off, should it land after mission ends, etc.). Sets the vehicle to "active" in the mission, but the vehicle will not do anything until a task is assigned with an `addMission` message.
 
-- jobType: **character string** - the job type that it will be performing (e.g. `quickScan`, `detailedSearch`, etc.)
+- jobType: **character string** - the job type that it will be performing, a full list can be found [here].(https://github.com/NGCP/GCS/wiki/List-of-Mission-Types)
 - options: **null** or **character string** - a string representation of a JSON object containing the options.
 
 **Start shall require an `ack` response**
@@ -95,15 +95,7 @@ Vehicle shall perform necessary start sequence. The optional `options`, if popul
     }
 }
 ```
-This message specifies a task or mission that a vehicle must perform. Since each vehicle requires a different input, the data inside the `missionInfo` field is up to the discretion of the implmenenter of the mission.
-
-For multirotor, missionInfo will contain:
-   - VTOL vehicles/quick search types: a point (lat, lon), inner radius, outer radius
-   - quadcopters/detailed search: a point (lat, lon)
-
-More information needed for the other teams
-
-- missionInfo: **character string** - a string representation of a JSON object containing the necessary mission information
+This message specifies a task or mission that a vehicle must perform. Since each vehicle requires a different input, the data inside the `missionInfo` field is up to the discretion of the implementer of the mission. A full list of `missionInfo` are found [here](https://github.com/NGCP/GCS/wiki/List-of-Mission-Types)
 
 **Mission shall require an `ack` response**
 
