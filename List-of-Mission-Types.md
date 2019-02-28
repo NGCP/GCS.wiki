@@ -51,7 +51,7 @@ The following will be all the missions, organized by team platform.
 ```
 {  
     "type": "start",
-    "jobType": "isr-search"
+    "jobType": "isrSearch"
 }
 ```
 
@@ -86,7 +86,7 @@ The following will be all the missions, organized by team platform.
 ```
 {  
     "type": "start",
-    "jobType": "payload-drop"
+    "jobType": "payloadDrop"
 }
 ```
 
@@ -141,6 +141,52 @@ The following will be all the missions, organized by team platform.
                 "alt": <float>
             }
         ]
+    }
+}
+```
+
+# Vertical Takeoff And Landing (VTOL)
+
+## Quick scan
+**Start message**
+```
+{  
+    "type": "start",
+    "jobType": "quickScan"
+}
+```
+
+**addMission message**
+```
+{  
+    "type": "addMission",
+    "missionInfo":
+    {
+        "lat": <float>,
+        "lng": <float>,
+        "innerRadius": <float>,
+        "outerRadius": <float>
+    }
+}
+```
+
+## Detailed search
+**Start message**
+```
+{  
+    "type": "start",
+    "jobType": "detailedSearch"
+}
+```
+
+**addMission message**
+```
+{  
+    "type": "addMission",
+    "missionInfo":
+    {
+        "lat": <float>,
+        "lng": <float>
     }
 }
 ```
