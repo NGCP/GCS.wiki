@@ -28,18 +28,53 @@ The following will be all the missions, organized by team platform.
     "type": "addMission",
     "missionInfo": 
     {
-        "lat": <float>,           // default target latitude,
-        "lng": <float>,           // default target longitude,
-        "alt": <float>,           // default target altitude
-        "loiter":
+        "lat": <float>,           // takeoff waypoint latitude,
+        "lng": <float>,           // takeoff waypoint longitude,
+        "alt": <float>,           // takeoff waypoint altitude
+        "loiter":                 // loiter waypoint information, used for UAV's idle state
         {
 
-            "lat": <float>,       // loiter latitude,
-            "lng": <float>,       // loiter longitude,
-            "alt": <float>,       // loiter altitude
-            "radius": <float>,    // loiter radius
-            "direction": <float>, // loiter direction
+            "lat": <float>,
+            "lng": <float>,
+            "alt": <float>,
+            "radius": <float>,    // radius around loiter waypoint to fly around
+            "direction": <float>  // direction to loiter
         }
+    }
+}
+```
+
+## ISR search
+**Start message**
+```
+{  
+    "type": "start",
+    "jobType": "isr-search"
+}
+```
+
+**addMission message**
+```
+{  
+    "type": "addMission",
+    "missionInfo": 
+    {
+        "alt": <float>,           // altitude
+        "waypoints":              // an array of three waypoints
+        [
+            {
+                "lat": <float>,
+                "lng": <float>
+            },
+            {
+                "lat": <float>,
+                "lng": <float>
+            },
+            {
+                "lat": <float>,
+                "lng": <float>
+            }
+        ]
     }
 }
 ```
