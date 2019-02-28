@@ -2,7 +2,9 @@
 
 # Quick Introduction
 
-The GCS assigns a mission to a vehicle by sending it a **[start message]**. The vehicle will not start performing the mission until the GCS gives it information about its mission through the **[addMission message]**
+When the user is operating with the GCS User Interface, the user chooses what mission(s) to assign which vehicles. The user also adds information for each mission that is chosen. The user can confirm the mission chosen with a simple click of a start button.
+
+From there, GCS automatically assigns a mission to a vehicle by sending it a **[start message]**. The vehicle will not start performing the mission until the GCS then gives it information about its mission through the **[addMission message]**. GCS sending these messages is automatic, not done by the user at all.
 
 There are many different types of missions, which will all be listed below. A couple of important information to know:
 - Even though GCS can command any vehicle to perform any mission it wants, the vehicle is not subject to follow that command as it cannot perform all the mission listed. For exampple, UGV cannot do an underwater target rescue.
@@ -73,6 +75,70 @@ The following will be all the missions, organized by team platform.
             {
                 "lat": <float>,
                 "lng": <float>
+            }
+        ]
+    }
+}
+```
+
+## Payload drop
+**Start message**
+```
+{  
+    "type": "start",
+    "jobType": "payload-drop"
+}
+```
+
+**addMission message**
+```
+{  
+    "type": "addMission",
+    "missionInfo":
+    {
+        "waypoints":              // an array of two waypoints
+        [
+            {
+                "lat": <float>,
+                "lng": <float>,
+                "alt": <float>
+            },
+            {
+                "lat": <float>,
+                "lng": <float>,
+                "alt": <float>
+            }
+        ]
+    }
+}
+```
+
+## Land
+**Start message**
+```
+{  
+    "type": "start",
+    "jobType": "land"
+}
+```
+
+**addMission message**
+```
+{  
+    "type": "addMission",
+    "missionInfo":
+    {
+        "waypoints":              // an array of two waypoints
+        [
+            {
+                "lat": <float>,
+                "lng": <float>,
+                "alt": <float>
+            },
+            {
+                "lat": <float>,
+                "lng": <float>,
+                "alt": <float>
             }
         ]
     }
