@@ -1,10 +1,16 @@
 *This is the list of the missions GCS can assign and command vehicles to perform. This supplements the [JSON Messages Documentation]*.
 
+# Table of Contents
+- [Quick Introduction]
+- [Unmanned Air Vehicle (UAV)]
+- [Vertical Takeoff And Landing (VTOL)]
+
+
 # Quick Introduction
 
 When the user is operating with the GCS User Interface, the user chooses what mission(s) to assign which vehicles. The user also adds information for each mission that is chosen. The user can confirm the mission chosen with a simple click of a start button.
 
-From there, GCS automatically assigns a mission to a vehicle by sending it a **[start message]**. The vehicle will not start performing the mission until the GCS then gives it information about its mission through the **[addMission message]**. GCS sending these messages is automatic, not done by the user at all.
+From there, GCS automatically assigns a mission to a vehicle by sending it a **[start message](https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)#start-message-formatting)**. The vehicle will not start performing the mission until the GCS then gives it information about its mission through the **[addMission message](https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)#addmission-message-formatting)**. GCS sending these messages is automatic, not done by the user at all.
 
 There are many different types of missions, which will all be listed below. A couple of important information to know:
 - Even though GCS can command any vehicle to perform any mission it wants, the vehicle is not subject to follow that command as it cannot perform all the mission listed. For example, UGV cannot do an underwater target rescue.
@@ -190,6 +196,7 @@ The following will be all the missions, organized by team platform.
 }
 ```
 
-[start message]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)#start-message-formatting
-[addMission message]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)#addmission-message-formatting
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
+[Quick Introduction]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#quick-introduction
+[Unmanned Air Vehicle (UAV)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#unmanned-air-vehicle-uav
+[Vertical Takeoff And Landing (VTOL)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#vertical-takeoff-and-landing-vtol
