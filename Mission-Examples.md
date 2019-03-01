@@ -10,6 +10,8 @@ For any acknowledgement messages, we will not be including the `ackid` field.
 
 # Table of Contents
 
+## [UAV ISR search]
+
 # UAV ISR search
 
 For this example, lets assume that the user wants the UAV to connect to GCS then perform takeoff.
@@ -253,3 +255,4 @@ UAV lets GCS know that it has finished takeoff mission with the `complete` messa
 
 
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
+[UAV ISR search]: https://github.com/NGCP/GCS/wiki/Mission-Examples#uav-isr-search
