@@ -3,6 +3,7 @@
 # Table of Contents
 - [Introduction]
 - [Unmanned Air Vehicle (UAV)]
+- [Unmanned Ground Vehicle (UGV)]
 - [Vertical Takeoff And Landing (VTOL)]
 
 
@@ -150,6 +151,50 @@ The following will be all the missions, organized by team platform.
 }
 ```
 
+# Unmanned Ground Vehicle (UGV)
+
+## Target retrieval
+**Start message**
+```js
+{  
+    "type": "start",
+    "jobType": "retrieveTarget"
+}
+```
+
+**addMission message**
+```js
+{  
+    "type": "addMission",
+    "missionInfo":
+    {
+        "lat": <float>,
+        "lng": <float>
+    }
+}
+```
+
+## Target delivery
+**Start message**
+```js
+{  
+    "type": "start",
+    "jobType": "deliverTarget"
+}
+```
+
+**addMission message**
+```js
+{  
+    "type": "addMission",
+    "missionInfo":
+    {
+        "lat": <float>,
+        "lng": <float>
+    }
+}
+```
+
 # Vertical Takeoff And Landing (VTOL)
 
 ## Quick scan
@@ -199,4 +244,5 @@ The following will be all the missions, organized by team platform.
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
 [Introduction]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#introduction
 [Unmanned Air Vehicle (UAV)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#unmanned-air-vehicle-uav
+[Unmanned Ground Vehicle (UGV)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#unmanned-ground-vehicle-ugv
 [Vertical Takeoff And Landing (VTOL)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#vertical-takeoff-and-landing-vtol
