@@ -2,10 +2,10 @@
 
 # Table of Contents
 
-- [Quick Notes]
+- [Notes]
 - [UAV ISR search]
 
-# Quick Notes
+# Notes
 
 We will not be including the `time`, `tid, `sid`, and `id` fields in the JSON message examples. The implementation of these are discussed in the [JSON Messages Documentation].
 
@@ -256,5 +256,5 @@ UAV lets GCS know that it has finished takeoff mission with the `complete` messa
 
 
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
-[Quick Notes]: https://github.com/NGCP/GCS/wiki/Mission-Examples#quick-notes
+[Notes]: https://github.com/NGCP/GCS/wiki/Mission-Examples#notes
 [UAV ISR search]: https://github.com/NGCP/GCS/wiki/Mission-Examples#uav-isr-search
