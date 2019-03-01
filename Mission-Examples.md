@@ -1,5 +1,10 @@
 *The following are various examples of how missions are going to flow in chronological order. The purpose of this is to show developers what messages are being sent when and their applications. This supplements the [JSON Messages Documentation]*.
 
+# Table of Contents
+
+- [Quick Notes]
+- [UAV ISR search]
+
 # Quick Notes
 
 We will not be including the `time`, `tid, `sid`, and `id` fields in the JSON message examples. The implementation of these are discussed in the [JSON Messages Documentation].
@@ -7,10 +12,6 @@ We will not be including the `time`, `tid, `sid`, and `id` fields in the JSON me
 The previous paragraph said that no example will have the `time` field, but very few examples will have the `time` field. There will be a note under them that explains that field is included, as the purpose of the `time` field in that specific JSON message is different from the normal expected `time` field.
 
 For any acknowledgement messages, we will not be including the `ackid` field.
-
-# Table of Contents
-
-- [UAV ISR search]
 
 # UAV ISR search
 
@@ -255,4 +256,5 @@ UAV lets GCS know that it has finished takeoff mission with the `complete` messa
 
 
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
+[Quick Notes]: https://github.com/NGCP/GCS/wiki/Mission-Examples#quick-notes
 [UAV ISR search]: https://github.com/NGCP/GCS/wiki/Mission-Examples#uav-isr-search
