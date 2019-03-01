@@ -10,7 +10,7 @@ For any acknowledgement messages, we will not be including the `ackid` field.
 
 # Table of Contents
 
-## [UAV ISR search]
+- [UAV ISR search]
 
 # UAV ISR search
 
