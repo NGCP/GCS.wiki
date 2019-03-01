@@ -1,6 +1,6 @@
 *This is the table of vehicle IDs for all platforms. This supplements the [JSON Messages Documentation].*
 
-# Quick Introduction
+# Introduction
 
 Every message will contain a `time`, `id`, `tid`, and `sid` field. The implementation of `time` and `id` are discussed in the [JSON Messages Documentation]. The table below will have the information eeded for `tid` and `sid`.
 
