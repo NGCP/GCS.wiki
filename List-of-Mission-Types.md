@@ -35,7 +35,6 @@ The following will be all the missions, organized by team platform.
         "alt": <float>,           // takeoff waypoint altitude
         "loiter":                 // loiter waypoint information, used for UAV's idle state
         {
-
             "lat": <float>,
             "lng": <float>,
             "alt": <float>,
