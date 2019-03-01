@@ -1,12 +1,12 @@
 *This is the list of the missions GCS can assign and command vehicles to perform. This supplements the [JSON Messages Documentation]*.
 
 # Table of Contents
-- [Quick Introduction]
+- [Introduction]
 - [Unmanned Air Vehicle (UAV)]
 - [Vertical Takeoff And Landing (VTOL)]
 
 
-# Quick Introduction
+# Introduction
 
 When the user is operating with the GCS User Interface, the user chooses what mission(s) to assign which vehicles. The user also adds information for each mission that is chosen. The user can confirm the mission chosen with a simple click of a start button.
 
@@ -197,6 +197,6 @@ The following will be all the missions, organized by team platform.
 ```
 
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
-[Quick Introduction]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#quick-introduction
+[Introduction]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#introduction
 [Unmanned Air Vehicle (UAV)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#unmanned-air-vehicle-uav
 [Vertical Takeoff And Landing (VTOL)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#vertical-takeoff-and-landing-vtol
