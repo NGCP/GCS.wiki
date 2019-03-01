@@ -17,7 +17,7 @@ The following will be all the missions, organized by team platform.
 ## Takeoff
 
 **Start message**
-```
+```js
 {  
     "type": "start",
     "jobType": "takeoff"
@@ -25,13 +25,13 @@ The following will be all the missions, organized by team platform.
 ```
 
 **addMission message**
-```
+```js
 {  
     "type": "addMission",
     "missionInfo": 
     {
-        "lat": <float>,           // takeoff waypoint latitude,
-        "lng": <float>,           // takeoff waypoint longitude,
+        "lat": <float>,           // takeoff waypoint latitude
+        "lng": <float>,           // takeoff waypoint longitude
         "alt": <float>,           // takeoff waypoint altitude
         "loiter":                 // loiter waypoint information, used for UAV's idle state
         {
@@ -48,7 +48,7 @@ The following will be all the missions, organized by team platform.
 
 ## ISR search
 **Start message**
-```
+```js
 {  
     "type": "start",
     "jobType": "isrSearch"
@@ -56,7 +56,7 @@ The following will be all the missions, organized by team platform.
 ```
 
 **addMission message**
-```
+```js
 {  
     "type": "addMission",
     "missionInfo": 
@@ -83,7 +83,7 @@ The following will be all the missions, organized by team platform.
 
 ## Payload drop
 **Start message**
-```
+```js
 {  
     "type": "start",
     "jobType": "payloadDrop"
@@ -91,7 +91,7 @@ The following will be all the missions, organized by team platform.
 ```
 
 **addMission message**
-```
+```js
 {  
     "type": "addMission",
     "missionInfo":
@@ -115,7 +115,7 @@ The following will be all the missions, organized by team platform.
 
 ## Land
 **Start message**
-```
+```js
 {  
     "type": "start",
     "jobType": "land"
@@ -123,7 +123,7 @@ The following will be all the missions, organized by team platform.
 ```
 
 **addMission message**
-```
+```js
 {  
     "type": "addMission",
     "missionInfo":
@@ -149,7 +149,7 @@ The following will be all the missions, organized by team platform.
 
 ## Quick scan
 **Start message**
-```
+```js
 {  
     "type": "start",
     "jobType": "quickScan"
@@ -157,7 +157,7 @@ The following will be all the missions, organized by team platform.
 ```
 
 **addMission message**
-```
+```js
 {  
     "type": "addMission",
     "missionInfo":
@@ -172,7 +172,7 @@ The following will be all the missions, organized by team platform.
 
 ## Detailed search
 **Start message**
-```
+```js
 {  
     "type": "start",
     "jobType": "detailedSearch"
@@ -180,7 +180,7 @@ The following will be all the missions, organized by team platform.
 ```
 
 **addMission message**
-```
+```js
 {  
     "type": "addMission",
     "missionInfo":
