@@ -29,7 +29,7 @@ For this example, lets assume that the user wants the UAV to connect to GCS then
 <pre lang="js">
 {
     "type": "connect",
-    "time": "&lt;unsigned 64-bit integer&gt;",
+    "time": &lt;unsigned 64-bit integer&gt;,
     "jobsAvailable": ["takeoff", "isrSearch", "payloadDrop", "land"]
 }
 </pre>
