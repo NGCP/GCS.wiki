@@ -1,4 +1,4 @@
-*The following are various examples of how missions are going to flow in chronological order. The purpose of this is to show developers what messages are being sent when and their applications. This supplements the [JSON Messages Documentation]*.
+*These are various examples of how missions are going to flow in chronological order. The purpose of this is to show developers what messages are being sent when and their applications. This supplements the [JSON Messages Documentation]*.
 
 # Table of Contents
 
