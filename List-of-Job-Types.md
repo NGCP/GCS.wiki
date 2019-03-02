@@ -242,7 +242,7 @@ The following will be all the missions, organized by team platform.
 ```
 
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
-[Introduction]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#introduction
-[Unmanned Air Vehicle (UAV)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#unmanned-air-vehicle-uav
-[Unmanned Ground Vehicle (UGV)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#unmanned-ground-vehicle-ugv
-[Vertical Takeoff And Landing (VTOL)]: https://github.com/NGCP/GCS/wiki/List-of-Mission-Types#vertical-takeoff-and-landing-vtol
+[Introduction]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#introduction
+[Unmanned Air Vehicle (UAV)]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#unmanned-air-vehicle-uav
+[Unmanned Ground Vehicle (UGV)]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#unmanned-ground-vehicle-ugv
+[Vertical Takeoff And Landing (VTOL)]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#vertical-takeoff-and-landing-vtol
