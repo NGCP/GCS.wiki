@@ -7,11 +7,11 @@
 
 # Notes
 
-We will not be including the `time`, `tid, `sid`, and `id` fields in the JSON message examples. The implementation of these are discussed in the [JSON Messages Documentation].
+We will not be including the `time`, `tid`, `sid`, and `id` fields in the JSON message examples. The implementation of these are discussed in the [JSON Messages Documentation].
 
 The previous paragraph said that no example will have the `time` field, but very few examples will have the `time` field. There will be a note under them that explains that field is included, as the purpose of the `time` field in that specific JSON message is different from the normal expected `time` field.
 
-For any acknowledgement messages, we will not be including the `ackid` field.
+For any acknowledgement messages, we will not be including the `ackid` field. Remember that the `ackid` field will consist of the `id` of the message it is acknowledging.
 
 # UAV ISR search
 
