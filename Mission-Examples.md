@@ -39,7 +39,7 @@ UAV requests to connect to GCS with the `connect` message
 
 *`jobsAvailable` are the list of missions the UAV is capable of performing.*
 
-*`time` is an unsigned 64-bit integer, not a string. This is the time in UAV's system. This field is included, as its implementation will be different in all future messages. See the message returned from GCS.*
+*`time` is an unsigned 64-bit integer, not a string. For all messages **except** this one, `time` should be sent in GCS's local time. Since UAV does not have GCS's local time, it can send its own time instead. Note that the GCS will disregard the `time` field. So in reality any number can be put in here, as it will be disregarded. Its purpose of being in this message is because all messages require a `time` field or else it will not be processed by GCS.*
     </td>
   </tr>
 
