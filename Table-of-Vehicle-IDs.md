@@ -11,7 +11,7 @@ Vehicle groups and vehicle IDs are both 2 digits. (e.g. UAV (group 01), vehicle 
 
 ### Vehicle Groups
 
-| ID Suffix | Vehicle Description                 |
+| ID prefix | Vehicle Description                 |
 | :-------: | ----------------------------------- |
 | 00        | Ground Control Station (GCS)        |
 | 01        | Unmanned Air Vehicle (UAV)          |
