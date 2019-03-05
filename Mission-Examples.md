@@ -13,7 +13,7 @@ The previous paragraph said that no example will have the `time` field, but very
 
 For any acknowledgement messages, we will not be including the `ackid` field. Remember that the `ackid` field will consist of the `id` of the message it is acknowledging.
 
-# UAV ISR search
+# UAV takeoff mission
 
 For this example, lets assume that the user wants the UAV to connect to GCS then perform takeoff.
 
