@@ -3,7 +3,7 @@
 # Table of Contents
 
 - [Notes]
-- [UAV ISR search]
+- [UAV takeoff]
 
 # Notes
 
@@ -13,7 +13,7 @@ The previous paragraph said that no example will have the `time` field, but very
 
 For any acknowledgement messages, we will not be including the `ackid` field. Remember that the `ackid` field will consist of the `id` of the message it is acknowledging.
 
-# UAV takeoff mission
+# UAV takeoff
 
 For this example, lets assume that the user wants the UAV to connect to GCS then perform takeoff.
 
@@ -37,7 +37,7 @@ For this example, lets assume that the user wants the UAV to connect to GCS then
 
 UAV requests to connect to GCS with the `connect` message
 
-*`jobsAvailable` are the list of missions the UAV is capable of performing.*
+*`jobsAvailable` are the list of jobs the UAV is capable of performing.*
 
 *`time` is an unsigned 64-bit integer, not a string. For all messages **except** this one, `time` should be sent in GCS's local time. Since UAV does not have GCS's local time, it can send its own time instead. Note that the GCS will disregard the `time` field. So in reality any number can be put in here, as it will be disregarded. Its purpose of being in this message is because all messages require a `time` field or else it will not be processed by GCS.*
     </td>
@@ -257,4 +257,4 @@ UAV lets GCS know that it has finished takeoff mission with the `complete` messa
 
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
 [Notes]: https://github.com/NGCP/GCS/wiki/Mission-Examples#notes
-[UAV ISR search]: https://github.com/NGCP/GCS/wiki/Mission-Examples#uav-isr-search
+[UAV takeoff]: https://github.com/NGCP/GCS/wiki/Mission-Examples#uav-takeoff
