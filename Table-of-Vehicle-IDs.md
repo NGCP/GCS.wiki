@@ -37,6 +37,6 @@ The platform id and the vehicle number will create the vehicle id, the id assign
 | 5           | 00               | 500        |                   | ROV
 | 6           | 00               | 600        |                   | Blimp                       |
 
-Reminder that vehicle id will be used for `sid` and `tid` fields. The platform id and vehicle number displayed to show how the vehicle id is made.
+Reminder that vehicle id will be used for `sid` and `tid` fields. The platform id and vehicle number are displayed on the table to show how the vehicle id is assigned.
 
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
