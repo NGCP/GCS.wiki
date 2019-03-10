@@ -150,13 +150,9 @@ Note that the vehicles should continue to send `update` information to the GCS.
     sid: <sender identifier>,
     tid: <target identifier>,
     id: <unique message identifier>,
-    
-    clocktime: <timestamp>
 }
 ```
-This message indicates to a vehicle that is has successfully been connected, and provides the timestamp (current GCS time) to use in future messages. Serves as a modified version of the `ack` message used specifically for responding to `connect` messages.
-
-- clocktime: **unsigned 64-bit integer** - the current clock time for the vehicles to synchronize to. The clock time is caluclated using the number of seconds since the Epoch, 1970-01-01 00:00:00 +0000 (UTC).
+This message indicates to a vehicle that is has successfully been connected, and provides the timestamp (current GCS time) to use in future messages. Serves as a modified version of the `ack` message used specifically for responding to `connect` messages. The vehicles should use the `time` field as the timestamp to synchronize to. The clock time is calculated using the number of seconds since the Epoch, 1970-01-01 00:00:00 +0000 (UTC).
 
 **ConnectionAck shall require an `ack` response**
  
