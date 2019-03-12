@@ -26,7 +26,7 @@ The platform id and the vehicle number will create the vehicle id, the id assign
 
 ## Vehicle IDs
 
-| Platform ID | Vehicle Number   | Vehicle ID | XBee MAC Address  | Vehicle Description         | 
+| Platform ID | Vehicle Number   | Vehicle ID | XBee MAC Address  | Vehicle Name                | 
 | :-------:   | :--------------: | :--------: | ----------------- | --------------------------- |
 | 0           | 00               | 0          |                   | GCS                         |
 | 1           | 00               | 100        |                   | UAV                         |
