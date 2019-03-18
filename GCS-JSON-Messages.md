@@ -176,8 +176,9 @@ The vehicles should use the `time` field as the timestamp to synchronize to, as 
     "lat": <float>,
     "lng": <float>,
     "status": <string>,
+    "alt": <float>,                    // optional
     "heading": <float>,                // optional
-    "battery": <float>,                // optional, values from 0 <= x <= 1
+    "battery": <float>,                // optional, values from 0 < x <= 1
     "errorMessage": <string>           // optional, sent only if status = error
 }
 ```
