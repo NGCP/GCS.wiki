@@ -3,7 +3,7 @@
 # Table of Contents
 - [Introduction]
 - [Unmanned Air Vehicle (UAV)]
-- [Unmanned Ground Vehicle (UGV)]
+- [Unmanned Ground Vehicle (UGV) / Unmanned Underwater Vehicle (UUV)]
 - [Vertical Takeoff And Landing (VTOL)]
 
 
@@ -151,7 +151,7 @@ The following will be all the missions, organized by team platform.
 }
 ```
 
-# Unmanned Ground Vehicle (UGV)
+# Unmanned Ground Vehicle (UGV) / Unmanned Underwater Vehicle (UUV)
 
 ## Target retrieval
 **Start message**
@@ -244,5 +244,5 @@ The following will be all the missions, organized by team platform.
 [JSON Messages Documentation]: https://github.com/NGCP/GCS/wiki/GCS-JSON-Messages-(Official)
 [Introduction]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#introduction
 [Unmanned Air Vehicle (UAV)]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#unmanned-air-vehicle-uav
-[Unmanned Ground Vehicle (UGV)]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#unmanned-ground-vehicle-ugv
+[Unmanned Ground Vehicle (UGV) / Unmanned Underwater Vehicle (UUV)]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#unmanned-ground-vehicle-ugv
 [Vertical Takeoff And Landing (VTOL)]: https://github.com/NGCP/GCS/wiki/List-of-Job-Types#vertical-takeoff-and-landing-vtol
