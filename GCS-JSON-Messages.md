@@ -247,7 +247,7 @@ This message is sent by a vehicle seeking to connect with the GCS. The `jobsAvai
 
 # Other message types
 
-# Acknowledgement messages
+## Acknowledgement messages
 ```js
 {  
     "type": "ack",  
