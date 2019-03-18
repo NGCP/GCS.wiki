@@ -214,7 +214,8 @@ The following will be all the missions, organized by team platform.
     "missionInfo":
     {
         "lat": <float>,
-        "lng": <float>
+        "lng": <float>,
+        "depth": <float>
     }
 }
 ```
@@ -235,7 +236,8 @@ The following will be all the missions, organized by team platform.
     "missionInfo":
     {
         "lat": <float>,
-        "lng": <float>
+        "lng": <float>,
+        "depth": <float>
     }
 }
 ```
