@@ -2,161 +2,141 @@ _This is the official GCS documentation for the JSON messages used by GCS._
 
 # Message Format
 
-### Overall Message Formatting Requirements
+### Message Formatting Requirements
 
-1. All messages shall be in proper and valid JSON.
-2. All messages shall be identified by a `type`, `time`, `id` (unique message identifier), `sid` (source identifier), and `tid` (target identifier) field.
-3. All messages shall contain the required information for the message type. See the documentation for the required message information.
+1. All messages must be in valid JSON.
+2. All messages must include a `type`, `time`, `id` (unique message identifier), `sid` (source identifier), and `tid` (target identifier) field.
+3. All messages must contain the required information for the message type.
 
-_Messages not conforming to the spec will be discarded, and the sender will be notified of bad input._
+_Messages not following requirements will be discarded, and the sender will be notified of bad input._
 
-### About The ID Fields
+### What is JSON?
+JSON stands for JavaScript Object Notation, and is a map of keys and values turned to a string. See [here](https://www.json.org/) for more information.
 
-There are 4 "identifier" fields: `type`, `id`, `sid` and `tid`.
-- The `type` identifies the message kind.
-    - **character string**  
-- The `id` serves to uniquely identifies each message from a particular sender. This can be done by having each sender start sending messages at id = 0, and incrementing by 1 for each message send
-    - **unsigned 32-bit integer**
-- The `sid` serves to identify the Source ID; a vehicle should never change the `sid` that it uses unless the knowledge base of all the vehicles is similarly updated.
-    - **unsigned 32-bit integer**
-- The `tid` serves to identify the Target ID; this is used to indicate the intended destination of a message. This field is allowed to be `null` if the message is intended to be processed by all receivers.
-    - **null** or **unsigned 32-bit integer**
+### About the Required Fields
+There are 4 required fields for all messages: `type`, `id`, `sid` and `tid`. These fields identify the message from all other messages.
+- `type : <string>` identifies the message kind.
+- `id : <unsigned 32-bit integer>` identifies each message from a particular sender. This makes acknowledging messages easier for everyone.
+- `sid : <unsigned 32-bit-integer` is the id of the vehicle that the message is coming from (source id). See the [Table of Vehicle IDs] for a complete list of vehicle ids.
+- `tid : <unsigned 32-bit integer>` is the id of the vehicle that the message is coming to (target id). See the [Table of Vehicle IDs] for a complete list of vehicle ids.
+- `time : <unsigned 64-bit integer>` is the number of seconds since the Epoch (Jan 1, 1970 @0:00 UTC).
 
-### Why the time?
-
+### Why Include Time?
 In an attempt to build for resiliency, each message should be able to be quickly identified as a duplicate, or old message or a brand new message. Specifically, the problem that this would address would be avoiding becoming affected by the spamming of messages by some malicious third party. Even with encrypted messages, it would still be possible for someone to intercept a message and naively resend it over and over, even if they have no way of modifying or reading the messages they are sending. By having a timestamp inside each message, even if a malicious third party attempts to spam messages, they would be unable to change the timestamp and a message can quickly be identified as 'old' and discarded.
 
-*time is in in seconds since the Epoch 1970-01-01 00:00:00 +0000 (UTC)*
-*time field is an **unsigned 64-bit integer***
-
-------
+<!-- TODO: Generating `id` and `time` fields section -->
 
 # Protocol Features
 
-### Ack'ing
-This protocol must ensure that all vital messages are received by the recipient. To ensure this, messages must be 'acknowledged' to indicate that they have been received. This works in the following way:
-1. A message is sent that requires acknowledgement
-2. The recipient receives the message and sends an acknowledgement message
-3. The sender receives the acknowledgment message
+### Acknowledging
+This protocol must ensure that all messages are received by the target. To ensure this, the target must acknowledge (ack) each message to let the sender know that message has been received. This works in the following way:
+1. The sender sends a message to the target.
+2. The target receives the message and sends an `ack` message.
+3. The sender receives the `ack` message.
 
-If the sender does not acknowledge, or the acknowledgement message is never received by the sender, then the original message is continuously resent until acknowledged, or vehicle is disconnected. 
+This allows both the sender and target know that the other is connected. **All messages (except `ack` messages) must be acknowledged with an `ack` message.**
 
-The acknowledgement message does not need to be acknowledged; simply having the original message no longer being resent is sufficient.
+If the target does not acknowledge, or the `ack` message is never received by the sender, then the original message is continuously resent until acknowledged. If the message is not acknowledged in time, the sender and target will disconnect.
+
+The `ack` message does not need to be acknowledged; simply having the original message no longer being resent is sufficient.
 
 ### Vehicle Disconnection
-Vehicles need to be in constant communication with the GCS; failure to communicate within a certain amout of time (as of right now, this is 20 seconds), will cause the communication channel to be considered 'dead'. Communication is determined to have happened any time a message is received (since there is no guarantee a message sent is received). _The main way for vehicles to stay alive are by sending `update` messages at regular intervals and accepting the GCS `ack` message._
+Vehicles need to be in constant communication with the GCS; failure to communicate within a certain amount of time will cause the communication to be considered dead. Communication is determined to have happened any time a message is received (since there is no guarantee a message sent is received). If no communication occurs for 20 seconds, the vehicles will disconnect from each other.
 
-Vehicles are expected to be able to enter a safe 'idle' stage whenever the is a lapse in connection with the GCS. If the connection dies, vehicles are expected to have a predefined procedure to execute.
+_The main way for vehicles to maintain communication is by sending `update` messages at regular intervals and accepting GCS `ack` messages._
 
-If a vehicle disconnects from the GCS, the vehicle must go through the `connect` again. If it attempts to send mission related information or is in a status that indicates that it believes it is still active in a currently running mission, a `stop` message will be sent. This is because we cannot guarantee that a vehicle's status is correct (suppose the vehicle was grounded & rebooted, the vehicle should not take off to resume the mission!)
+Vehicles are expected to be able to enter a safe idle stage whenever the is a lapse in connection with the GCS. If the connection dies, vehicles are expected to have a predefined fail safe procedure to execute.
+
+If a vehicle disconnects from the GCS, the vehicle must connect with the GCS again with the `connect` message. If it attempts to send mission related information or is in a status that indicates that it believes it is still active in a currently running mission, a `stop` message will be sent. This is because we cannot guarantee that a vehicle's status is correct (suppose the vehicle was grounded & rebooted, the vehicle should not take off to resume the mission).
 
 **This should be enforced by both the vehicle and the GCS**
-
-------
 
 # Message types
 ## From GCS -> Vehicles
 
 ### Start message formatting:
-```
+```js
 {  
-    type: 'start',
-    time: <timestamp>,
-    sid: <sender identifier>,
-    tid: <target identifier>,
-    id: <unique message identifier>,
+    "type": "start",
+    "time": <unsigned 64-bit integer>, // message timestamp
+    "sid": <unsigned 32-bit-integer>,  // source vehicle id
+    "tid": <unsigned 32-bit-integer>,  // target vehicle id
+    "id": <unsigned 32-bit-integer>,   // unique message id
     
-    jobType: // job type
-    options: 
-    {
-        // OPTIONAL: Vehicle specific start options
+    "jobType": <string>,               // job to perform
+    options: {
+        // any other information the vehicle should have before performing the job
     }
 }
 ```
-Vehicle shall perform necessary start sequence. The optional `options`, if populated, indicates additional vehicle settings for the vehicle. This could include the startup sequence, terminating sequence, or other properties (e.g. should vehicle take off, should it land after mission ends, etc.). Sets the vehicle to "active" in the mission, but the vehicle will not do anything until a task is assigned with an `addMission` message.
+Vehicle shall perform necessary start sequence. The optional `options` field, if populated, indicates additional vehicle settings for the vehicle. This message sets the vehicle to `active` in the mission, but the vehicle will not do anything until it receives information for the job through the `addMission` message.
 
-- jobType: **character string** - the job type that it will be performing, a full list can be found [here](https://github.com/NGCP/GCS/wiki/List-of-Job-Types).
-- options: **null** or **character string** - a string representation of a JSON object containing the options.
+All the different `jobType` fields can be found [here](https://github.com/NGCP/GCS/wiki/List-of-Job-Types).
 
-**Start shall require an `ack` response**
-
-### addMission message formatting:
-```
+### AddMission message formatting:
+```js
 {
-    type: 'addMission',
-    time: <timestamp>,
-    sid: <sender identifier>,
-    tid: <target identifier>,
-    id: <unique message identifier>,
+    "type": "addMission",
+    "time": <unsigned 64-bit integer>, // message timestamp
+    "sid": <unsigned 32-bit-integer>,  // source vehicle id
+    "tid": <unsigned 32-bit-integer>,  // target vehicle id
+    "id": <unsigned 32-bit-integer>,   // unique message id
     
-    missionInfo:  
-    {  
-        // changes based on vehicle requirements
+    "missionInfo": {  
+        // information related to specific job
     }
 }
 ```
-This message specifies a task or mission that a vehicle must perform. Since each vehicle requires a different input, the data inside the `missionInfo` field is up to the discretion of the implementer of the mission. A full list of `missionInfo` are found [here](https://github.com/NGCP/GCS/wiki/List-of-Job-Types).
-
-**Mission shall require an `ack` response**
-
+This message specifies information about a job the vehicle must perform. All the information needed for `missionInfo` are found [here](https://github.com/NGCP/GCS/wiki/List-of-Job-Types).
 
 ### Pause message formatting:
-```
+```js
 {
-    type: 'pause',
-    time: <timestamp>,
-    sid: <sender identifier>,
-    tid: <target identifier>,
-    id: <unique message identifier>
+    "type": "pause",
+    "time": <unsigned 64-bit integer>, // message timestamp
+    "sid": <unsigned 32-bit-integer>,  // source vehicle id
+    "tid": <unsigned 32-bit-integer>,  // target vehicle id
+    "id": <unsigned 32-bit-integer>,   // unique message id
 }
 ```
-**Pause shall require an `ack` response**
-
 
 ### Resume message formatting:
-```
+```js
 {
-    type: 'resume',
-    time: <timestamp>,
-    sid: <sender identifier>,
-    tid: <target identifier>,
-    id: <unique message identifier>
+    "type": "resume",
+    "time": <unsigned 64-bit integer>, // message timestamp
+    "sid": <unsigned 32-bit-integer>,  // source vehicle id
+    "tid": <unsigned 32-bit-integer>,  // target vehicle id
+    "id": <unsigned 32-bit-integer>,   // unique message id
 }
 ```
-**Resume shall require an `ack` response**
-
 
 ### Stop message formatting:
 ```
 {
-    type: 'stop',
-    time: <timestamp>,
-    sid: <sender identifier>,
-    tid: <target identifier>,
-    id: <unique message identifier>
+    "type": "stop",
+    "time": <unsigned 64-bit integer>, // message timestamp
+    "sid": <unsigned 32-bit-integer>,  // source vehicle id
+    "tid": <unsigned 32-bit-integer>,  // target vehicle id
+    "id": <unsigned 32-bit-integer>,   // unique message id
 }
 ```
-Vehicle shall perform the necessary mission stop sequence. More specifically, this should 'deactivate' the current mission for the vehicle. Vehicles are still considered to be active in the mission (even if they have completed their assigned tasks) until this message is sent.
+Vehicle shall perform the necessary mission stop sequence. More specifically, this should deactivate the current mission for the vehicle. Vehicles are still considered to be active in the mission (even if they have completed their assigned jobs) until this message is sent.
 
-Note that the vehicles should continue to send `update` information to the GCS.
-
-**Stop shall require an `ack` response**
+Note that the vehicles should continue to send `update` messages to the GCS.
 
 ### ConnectionAck message formatting:
 ```
 {  
-    type: 'connectionAck',
-    time: <timestamp>,
-    sid: <sender identifier>,
-    tid: <target identifier>,
-    id: <unique message identifier>,
+    "type": "connectionAck",
+    "time": <unsigned 64-bit integer>, // message timestamp, 
+    "sid": <unsigned 32-bit-integer>,  // source vehicle id
+    "tid": <unsigned 32-bit-integer>,  // target vehicle id
+    "id": <unsigned 32-bit-integer>,   // unique message id
 }
 ```
-This message indicates to a vehicle that is has successfully been connected, and provides the timestamp (current GCS time) to use in future messages. Serves as a modified version of the `ack` message used specifically for responding to `connect` messages. The vehicles should use the `time` field as the timestamp to synchronize to. The clock time is calculated using the number of seconds since the Epoch, 1970-01-01 00:00:00 +0000 (UTC).
-
-**ConnectionAck shall require an `ack` response**
+This message indicates to a vehicle that is has successfully been connected, and provides the timestamp (current GCS time) to use in future messages. Serves as a modified version of the `ack` message used specifically for responding to `connect` messages. The vehicles should use the `time` field as the timestamp to synchronize to.
  
-
 ## From Vehicle -> GCS
 
 ### Update message formatting:
