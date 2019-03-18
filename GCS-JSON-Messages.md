@@ -41,7 +41,7 @@ Implementing the `time` field is the most complex of all the fields. The `time` 
 # Protocol Features
 
 ## Acknowledging
-This protocol must ensure that all messages are received by the target. To ensure this, the target must acknowledge (ack) each message to let the sender know that message has been received. This works in the following way:
+This protocol must ensure that all messages are received by the target. To ensure this, the target must acknowledge each message (by sending back an `ack` message) to let the sender know that message has been received. This works in the following way:
 1. The sender sends a message to the target.
 2. The target receives the message and sends an `ack` message.
 3. The sender receives the `ack` message.
@@ -226,7 +226,7 @@ Indicates that an event/detection happened at the given location. The handling o
 
 Used to indicate that the vehicle has finished its current job and is awaiting a new job.
 
-## Connection message:
+## Connection message formatting:
 ```js
 {
     "type": "connect",
@@ -248,7 +248,7 @@ This message is sent by a vehicle seeking to connect with the GCS. The `jobsAvai
 
 # Other message types
 
-## Acknowledgement messages
+## Acknowledgement (ack) message formatting:
 ```js
 {  
     "type": "ack",  
@@ -266,7 +266,7 @@ Used to acknowledge a message. `ack` messages must respond with the `id` of mess
 
 If an `ack` message for a message with a specific `id` is not received, the sender should keep sending the message until the `ack` message is received.
 
-## Error messages
+## BadMessage message formatting:
 ```js
 {
     "type": "badMessage",
