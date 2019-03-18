@@ -265,7 +265,7 @@ Used to acknowledge a message. `ack` messages must respond with the `id` of mess
 
 If an `ack` message for a message with a specific `id` is not received, the sender should keep sending the message until the `ack` message is received.
 
-### Error messages
+## Error messages
 ```js
 {
     "type": "badMessage",
